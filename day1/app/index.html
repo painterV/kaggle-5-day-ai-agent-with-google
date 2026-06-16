@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Ambient • Immersive Soundscape & Focus Player</title>
+    <meta name="description" content="A premium, glassmorphic focus companion combining real-time Web Audio sound synthesis, classical music streams, Pomodoro timers, and mindfulness tools.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-kyoto">
+    <!-- Ambient Moving Background -->
+    <div class="ambient-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <!-- App Wrapper -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header glass-panel">
+            <div class="brand">
+                <span class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>
+                        <circle class="logo-pulse" cx="12" cy="12" r="6" fill="currentColor" fill-opacity="0.3"/>
+                        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                    </svg>
+                </span>
+                <div class="brand-text">
+                    <h1>AURA</h1>
+                    <p class="subtitle">Soundscape & Focus</p>
+                </div>
+            </div>
+
+            <!-- Header Controls -->
+            <div class="header-controls">
+                <div class="clock-display" id="clock">00:00:00</div>
+                
+                <!-- Theme Selector -->
+                <div class="theme-dropdown-container">
+                    <button class="control-btn theme-btn" id="themeBtn" title="Change Theme">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                            <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/>
+                        </svg>
+                        <span class="theme-name-label">Kyoto Rain</span>
+                    </button>
+                    <div class="theme-menu glass-panel" id="themeMenu">
+                        <button class="theme-option active" data-theme="kyoto">
+                            <span class="theme-dot dot-kyoto"></span> Kyoto Rain
+                        </button>
+                        <button class="theme-option" data-theme="space">
+                            <span class="theme-dot dot-space"></span> Deep Space
+                        </button>
+                        <button class="theme-option" data-theme="forest">
+                            <span class="theme-dot dot-forest"></span> Nordic Forest
+                        </button>
+                        <button class="theme-option" data-theme="cyber">
+                            <span class="theme-dot dot-cyber"></span> Cyber Cafe
+                        </button>
+                        <button class="theme-option" data-theme="hearth">
+                            <span class="theme-dot dot-hearth"></span> Cozy Hearth
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Zen Mode Trigger -->
+                <button class="control-btn zen-trigger-btn" id="zenEnterBtn" title="Enter Zen Mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m11-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-11 0H5a2 2 0 0 1-2-2v-3"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span>Zen Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            
+            <!-- Left: Soundscape Mixer -->
+            <section class="workspace-section soundscape-section glass-panel">
+                <div class="section-header">
+                    <h2>Ambient Mixer</h2>
+                    <p class="section-desc">Procedural nature layers</p>
+                </div>
+                
+                <div class="mixer-grid">
+                    <!-- Rain Sound -->
+                    <div class="mixer-card" data-sound="rain">
+                        <div class="mixer-card-header">
+                            <div class="sound-info">
+                                <span class="sound-icon">🌧️</span>
+                                <span class="sound-name">Rainfall</span>
+                            </div>
+                            <button class="sound-toggle" aria-label="Toggle Rain">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </button>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="1" step="0.01" value="0.5" disabled>
+                    </div>
+
+                    <!-- Wind Sound -->
+                    <div class="mixer-card" data-sound="wind">
+                        <div class="mixer-card-header">
+                            <div class="sound-info">
+                                <span class="sound-icon">🍃</span>
+                                <span class="sound-name">Autumn Wind</span>
+                            </div>
+                            <button class="sound-toggle" aria-label="Toggle Wind">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </button>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="1" step="0.01" value="0.3" disabled>
+                    </div>
+
+                    <!-- Ocean Waves -->
+                    <div class="mixer-card" data-sound="waves">
+                        <div class="mixer-card-header">
+                            <div class="sound-info">
+                                <span class="sound-icon">🌊</span>
+                                <span class="sound-name">Ocean Swell</span>
+                            </div>
+                            <button class="sound-toggle" aria-label="Toggle Ocean">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </button>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="1" step="0.01" value="0.4" disabled>
+                    </div>
+
+                    <!-- Fireplace Crackle -->
+                    <div class="mixer-card" data-sound="hearth">
+                        <div class="mixer-card-header">
+                            <div class="sound-info">
+                                <span class="sound-icon">🔥</span>
+                                <span class="sound-name">Cozy Hearth</span>
+                            </div>
+                            <button class="sound-toggle" aria-label="Toggle Hearth">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </button>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="1" step="0.01" value="0.4" disabled>
+                    </div>
+
+                    <!-- Binaural Focus Tones -->
+                    <div class="mixer-card" data-sound="binaural">
+                        <div class="mixer-card-header">
+                            <div class="sound-info">
+                                <span class="sound-icon">🧠</span>
+                                <span class="sound-name">Binaural Beats</span>
+                            </div>
+                            <button class="sound-toggle" aria-label="Toggle Binaural Beats">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </button>
+                        </div>
+                        <div class="mixer-card-controls">
+                            <input type="range" class="sound-slider" min="0" max="1" step="0.01" value="0.2" disabled>
+                            <select class="sound-preset-select" id="binauralFreq" disabled>
+                                <option value="alpha">Alpha (10Hz Focus)</option>
+                                <option value="theta">Theta (6Hz Meditation)</option>
+                                <option value="gamma">Gamma (40Hz Problem Solving)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Forest Birds -->
+                    <div class="mixer-card" data-sound="birds">
+                        <div class="mixer-card-header">
+                            <div class="sound-info">
+                                <span class="sound-icon">🌲</span>
+                                <span class="sound-name">Morning Forest</span>
+                            </div>
+                            <button class="sound-toggle" aria-label="Toggle Birds">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </button>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="1" step="0.01" value="0.3" disabled>
+                    </div>
+                </div>
+
+                <div class="mixer-footer-hints">
+                    <p>💡 Tip: Mix multiple procedural layers to create your custom working environment.</p>
+                </div>
+            </section>
+
+            <!-- Center: Music Player & Live Visualizer -->
+            <section class="workspace-section player-section glass-panel">
+                <div class="visualizer-container">
+                    <canvas id="visualizer" class="visualizer-canvas"></canvas>
+                    <div class="visualizer-glow"></div>
+                </div>
+
+                <div class="player-core">
+                    <!-- Current Channel/Track Selector -->
+                    <div class="track-selector-wrapper">
+                        <label for="musicChannelSelect">Focus Channel</label>
+                        <select id="musicChannelSelect" class="custom-select">
+                            <option value="none">Silence (Soundscape Only)</option>
+                            <option value="aurapad">✨ Infinite Aura Pad (Offline Synthesized)</option>
+                            <option value="gymnopedie">🎹 Erik Satie - Gymnopédie No. 1</option>
+                            <option value="chopin">🎹 Frédéric Chopin - Nocturne in E♭ Major</option>
+                            <option value="debussy">🎹 Claude Debussy - Clair de Lune</option>
+                            <option value="bach">🎹 J.S. Bach - Cello Suite Prelude in G</option>
+                        </select>
+                    </div>
+
+                    <!-- Track Metadata Display -->
+                    <div class="track-meta" id="trackMeta">
+                        <p class="track-title" id="trackTitle">Ambient Silence</p>
+                        <p class="track-artist" id="trackArtist">Choose a channel above to begin</p>
+                    </div>
+
+                    <!-- Playback Controls -->
+                    <div class="player-controls">
+                        <button class="player-btn prev-btn" id="prevBtn" title="Previous Channel" disabled>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+                            </svg>
+                        </button>
+                        <button class="player-btn play-btn" id="playBtn" title="Play Focus Channel" disabled>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="play-icon">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </button>
+                        <button class="player-btn next-btn" id="nextBtn" title="Next Channel" disabled>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Timeline Slider & Volume -->
+                    <div class="player-sliders">
+                        <div class="slider-group time-slider-group">
+                            <span class="time-label" id="timeCurrent">0:00</span>
+                            <div class="progress-bar-container" id="progressBarContainer">
+                                <div class="progress-bar" id="progressBar"></div>
+                                <div class="progress-handle" id="progressHandle"></div>
+                            </div>
+                            <span class="time-label" id="timeTotal">0:00</span>
+                        </div>
+
+                        <div class="slider-group volume-group">
+                            <span class="volume-icon mute-btn" id="musicMuteBtn" title="Mute Music">
+                                <svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 10 0 0 1 0 7.07"/>
+                                </svg>
+                            </span>
+                            <input type="range" class="sound-slider volume-slider" id="musicVolume" min="0" max="1" step="0.01" value="0.7">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Pomodoro Focus Timer & Focus Tasks -->
+            <section class="workspace-section productivity-section">
+                <!-- Pomodoro Timer -->
+                <div class="pomodoro-container glass-panel">
+                    <div class="pomodoro-header">
+                        <h2>Focus Timer</h2>
+                        <span class="timer-mode-tag" id="timerMode">Focus</span>
+                    </div>
+
+                    <div class="timer-display-wrapper">
+                        <!-- SVG Circular Progress -->
+                        <svg class="timer-ring" width="160" height="160">
+                            <circle class="timer-ring-bg" cx="80" cy="80" r="70" stroke="currentColor" stroke-width="4" fill="transparent"/>
+                            <circle class="timer-ring-progress" id="timerRing" cx="80" cy="80" r="70" stroke="currentColor" stroke-width="6" fill="transparent" stroke-dasharray="440" stroke-dashoffset="0"/>
+                        </svg>
+                        <div class="timer-time" id="timerTime">25:00</div>
+                    </div>
+
+                    <!-- Presets -->
+                    <div class="timer-presets">
+                        <button class="timer-preset-btn active" data-minutes="25" data-mode="Focus">Focus</button>
+                        <button class="timer-preset-btn" data-minutes="5" data-mode="Short Break">Break</button>
+                        <button class="timer-preset-btn" data-minutes="15" data-mode="Long Break">Rest</button>
+                    </div>
+
+                    <!-- Timer Controls -->
+                    <div class="timer-controls">
+                        <button class="btn primary-btn timer-btn-toggle" id="timerStartBtn">Start</button>
+                        <button class="btn secondary-btn timer-btn-reset" id="timerResetBtn">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Focus Tasks -->
+                <div class="todo-container glass-panel">
+                    <div class="todo-header">
+                        <h2>Focus Tasks</h2>
+                        <span class="task-count" id="taskCount">0 remaining</span>
+                    </div>
+
+                    <!-- New Task Input -->
+                    <form class="todo-form" id="todoForm">
+                        <input type="text" class="todo-input" id="todoInput" placeholder="What are you working on?" maxlength="60" required autocomplete="off">
+                        <button type="submit" class="todo-submit" aria-label="Add Task">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Task List -->
+                    <div class="todo-list-wrapper">
+                        <ul class="todo-list" id="todoList">
+                            <!-- Populated dynamically via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Zen Mode Fullscreen Overlay -->
+    <div class="zen-mode-overlay" id="zenOverlay">
+        <!-- Floating Exit Button -->
+        <button class="control-btn zen-exit-btn" id="zenExitBtn" title="Exit Zen Mode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4"/>
+            </svg>
+            <span>Exit Zen</span>
+        </button>
+
+        <!-- Immersive Central Breathing Bubble -->
+        <div class="zen-breathing-container">
+            <div class="breathing-circle-outer">
+                <div class="breathing-circle-middle">
+                    <div class="breathing-circle" id="breatheBubble"></div>
+                </div>
+            </div>
+            <div class="breathing-instruction" id="breatheText">Deep Focus</div>
+        </div>
+
+        <!-- Floating Bottom Controller -->
+        <div class="zen-bottom-bar glass-panel">
+            <div class="zen-track-info">
+                <span class="zen-logo">✨</span>
+                <div>
+                    <h3 id="zenTrackTitle">Ambient Silence</h3>
+                    <p id="zenTrackArtist">Soundscape Only</p>
+                </div>
+            </div>
+
+            <!-- Zen Player Controls -->
+            <div class="zen-player-controls">
+                <button class="player-btn zen-play-btn" id="zenPlayBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="play-icon">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                </button>
+                <div class="zen-timer" id="zenTimerDisplay">25:00</div>
+            </div>
+
+            <!-- Zen Visualizer Controls / Mini sliders -->
+            <div class="zen-mini-controls">
+                <span class="mini-sound-icon" title="Synthesizer Soundscape Active">🌧️🍃🔥🌊</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Service Module -->
+    <script src="app.js" type="module"></script>
+</body>
+</html>
